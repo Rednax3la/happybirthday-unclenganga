@@ -1,0 +1,719 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Happy Birthday Uncle Ng'ang'a 🥳</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,400;1,500&family=DM+Sans:wght@300;400;500;600&family=Satisfy&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --deep-green: #0a1f14;
+    --green-mid: #133d26;
+    --green-rich: #1a5c38;
+    --emerald: #2d8a5e;
+    --turquoise: #3ec9a7;
+    --turquoise-metallic: #5aded0;
+    --turquoise-light: #8aeee0;
+    --cyan-glow: #5aded044;
+    --glass-bg: rgba(255, 255, 255, 0.06);
+    --glass-bg-strong: rgba(255, 255, 255, 0.1);
+    --glass-border: rgba(255, 255, 255, 0.15);
+    --glass-border-bright: rgba(255, 255, 255, 0.25);
+    --glass-shine: rgba(255, 255, 255, 0.35);
+    --text-white: #f0f8f4;
+    --text-soft: #a8c8b8;
+    --text-dim: #6a9a82;
+    --gold-warm: #d4b878;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--deep-green);
+    color: var(--text-white);
+    font-family: 'DM Sans', sans-serif;
+    overflow-x: hidden;
+    line-height: 1.7;
+    min-height: 100vh;
+  }
+
+  /* ========== ANIMATED GRADIENT BACKGROUND ========== */
+  .bg-gradient {
+    position: fixed;
+    inset: 0;
+    z-index: 0;
+    background:
+      radial-gradient(ellipse 80% 60% at 20% 20%, #1a5c3855 0%, transparent 70%),
+      radial-gradient(ellipse 60% 80% at 80% 80%, #1a7a6a44 0%, transparent 60%),
+      radial-gradient(ellipse 50% 50% at 50% 40%, #2d8a5e22 0%, transparent 60%),
+      linear-gradient(160deg, #0a1f14 0%, #0d2a1c 30%, #0a2420 60%, #0a1f14 100%);
+    animation: bg-breathe 12s ease-in-out infinite;
+  }
+  @keyframes bg-breathe {
+    0%, 100% { filter: brightness(1); }
+    50% { filter: brightness(1.08); }
+  }
+
+  /* ========== CAUSTIC LIGHT EFFECTS ========== */
+  .caustics {
+    position: fixed;
+    inset: 0;
+    z-index: 1;
+    pointer-events: none;
+    overflow: hidden;
+  }
+  .caustic-orb {
+    position: absolute;
+    border-radius: 50%;
+    filter: blur(80px);
+    opacity: 0;
+    animation: caustic-float ease-in-out infinite;
+  }
+
+  @keyframes caustic-float {
+    0%, 100% { opacity: 0.15; transform: translate(0, 0) scale(1); }
+    25% { opacity: 0.25; transform: translate(30px, -40px) scale(1.1); }
+    50% { opacity: 0.12; transform: translate(-20px, 20px) scale(0.95); }
+    75% { opacity: 0.2; transform: translate(15px, 30px) scale(1.05); }
+  }
+
+  /* ========== FLOATING LIGHT PARTICLES ========== */
+  .light-particles {
+    position: fixed;
+    inset: 0;
+    z-index: 2;
+    pointer-events: none;
+  }
+  .light-dot {
+    position: absolute;
+    border-radius: 50%;
+    background: radial-gradient(circle, var(--turquoise-light) 0%, transparent 70%);
+    opacity: 0;
+    animation: light-drift linear infinite;
+  }
+  @keyframes light-drift {
+    0% { opacity: 0; transform: translateY(100vh) scale(0.3); }
+    15% { opacity: 0.6; }
+    85% { opacity: 0.2; }
+    100% { opacity: 0; transform: translateY(-10vh) scale(1); }
+  }
+
+  .content {
+    position: relative;
+    z-index: 3;
+  }
+
+  /* ========== LIQUID GLASS PANELS ========== */
+  .glass {
+    background: var(--glass-bg);
+    backdrop-filter: blur(24px) saturate(140%);
+    -webkit-backdrop-filter: blur(24px) saturate(140%);
+    border: 1px solid var(--glass-border);
+    border-radius: 24px;
+    position: relative;
+    overflow: hidden;
+  }
+
+  /* Top shine edge — the liquid glass signature */
+  .glass::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 10%;
+    right: 10%;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, var(--glass-shine), transparent);
+    z-index: 1;
+  }
+
+  /* Inner refraction glow */
+  .glass::after {
+    content: '';
+    position: absolute;
+    top: -50%;
+    left: -20%;
+    width: 140%;
+    height: 100%;
+    background: radial-gradient(ellipse at 30% 0%, rgba(94, 222, 208, 0.06) 0%, transparent 60%);
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  .glass > * { position: relative; z-index: 1; }
+
+  /* Stronger glass variant */
+  .glass-strong {
+    background: var(--glass-bg-strong);
+    border-color: var(--glass-border-bright);
+    backdrop-filter: blur(32px) saturate(160%);
+    -webkit-backdrop-filter: blur(32px) saturate(160%);
+  }
+
+  /* ========== HERO ========== */
+  .hero {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 2rem;
+    position: relative;
+  }
+
+  .hero-glass {
+    padding: clamp(2.5rem, 6vw, 4rem);
+    max-width: 600px;
+    width: 100%;
+  }
+
+  .hero-emoji {
+    font-size: 3.5rem;
+    margin-bottom: 1.5rem;
+    animation: fadeInDown 0.8s ease both;
+    filter: drop-shadow(0 4px 20px rgba(62, 201, 167, 0.3));
+  }
+
+  .hero-label {
+    font-family: 'DM Sans', sans-serif;
+    font-weight: 500;
+    font-size: 0.75rem;
+    letter-spacing: 4px;
+    text-transform: uppercase;
+    color: var(--turquoise);
+    margin-bottom: 1rem;
+    animation: fadeInUp 0.8s ease both;
+    animation-delay: 0.2s;
+    opacity: 0;
+  }
+
+  .hero h1 {
+    font-family: 'Cormorant Garamond', serif;
+    font-weight: 700;
+    font-size: clamp(2rem, 7vw, 3.8rem);
+    line-height: 1.15;
+    color: var(--text-white);
+    animation: fadeInUp 1s ease both;
+    animation-delay: 0.4s;
+    opacity: 0;
+  }
+
+  .hero h1 .uncle-name {
+    display: block;
+    font-family: 'Satisfy', cursive;
+    font-size: clamp(2.8rem, 9vw, 5rem);
+    font-weight: 400;
+    background: linear-gradient(135deg, var(--turquoise-metallic), var(--turquoise-light), var(--emerald), var(--turquoise-metallic));
+    background-size: 300% 300%;
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    animation: fadeInUp 1s ease both, metallic-shift 6s ease infinite;
+    animation-delay: 0.6s;
+    opacity: 0;
+    filter: drop-shadow(0 2px 15px var(--cyan-glow));
+    margin-top: 0.1em;
+    line-height: 1.3;
+  }
+
+  @keyframes metallic-shift {
+    0%, 100% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+  }
+
+  .hero-date {
+    font-family: 'Cormorant Garamond', serif;
+    font-style: italic;
+    font-size: 1rem;
+    color: var(--text-soft);
+    margin-top: 1.5rem;
+    animation: fadeInUp 0.8s ease both;
+    animation-delay: 0.9s;
+    opacity: 0;
+  }
+
+  .scroll-cue {
+    position: absolute;
+    bottom: 2.5rem;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.5rem;
+    animation: fadeIn 1s ease both 1.8s, gentle-float 3s ease-in-out infinite;
+    opacity: 0;
+  }
+  .scroll-cue span {
+    font-size: 0.65rem;
+    letter-spacing: 3px;
+    color: var(--text-dim);
+    text-transform: uppercase;
+  }
+  .scroll-line {
+    width: 1px;
+    height: 32px;
+    background: linear-gradient(to bottom, var(--turquoise), transparent);
+    border-radius: 1px;
+  }
+  @keyframes gentle-float {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(6px); }
+  }
+
+  /* ========== LETTER SECTION ========== */
+  .letter-section {
+    max-width: 680px;
+    margin: 0 auto;
+    padding: 4rem 1.5rem;
+  }
+
+  .section-label {
+    font-family: 'Satisfy', cursive;
+    font-size: 1.4rem;
+    color: var(--turquoise);
+    margin-bottom: 1rem;
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+  }
+  .section-label::before {
+    content: '';
+    width: 28px;
+    height: 2px;
+    background: linear-gradient(to right, var(--turquoise), transparent);
+    border-radius: 2px;
+  }
+
+  .letter-glass {
+    padding: clamp(2rem, 5vw, 3rem);
+    opacity: 0;
+    transform: translateY(25px);
+    transition: all 0.9s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+  .letter-glass.visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  .letter-greeting {
+    font-family: 'Satisfy', cursive;
+    font-size: 1.8rem;
+    color: var(--turquoise-metallic);
+    margin-bottom: 1.5rem;
+  }
+
+  .letter-body p {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.1rem;
+    line-height: 2;
+    color: var(--text-soft);
+    margin-bottom: 1.3rem;
+  }
+
+  .letter-body .highlight {
+    color: var(--turquoise-light);
+    font-weight: 600;
+  }
+
+  .letter-body .emoji-accent {
+    font-size: 1.1em;
+  }
+
+  .letter-body .italic-note {
+    font-style: italic;
+    color: var(--text-dim);
+  }
+
+  .letter-sign {
+    margin-top: 2rem;
+    padding-top: 1.5rem;
+    border-top: 1px solid var(--glass-border);
+  }
+  .letter-sign .closing {
+    font-family: 'Cormorant Garamond', serif;
+    font-style: italic;
+    font-size: 1rem;
+    color: var(--text-dim);
+  }
+  .letter-sign .sign-name {
+    font-family: 'Satisfy', cursive;
+    font-size: 1.8rem;
+    color: var(--turquoise-metallic);
+    margin-top: 0.4rem;
+  }
+
+  /* ========== DIVIDER ========== */
+  .divider {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 1rem;
+    padding: 1rem 0;
+    max-width: 680px;
+    margin: 0 auto;
+  }
+  .divider .line {
+    flex: 1;
+    height: 1px;
+    background: linear-gradient(to right, transparent, var(--glass-border), transparent);
+  }
+  .divider .dot {
+    width: 5px;
+    height: 5px;
+    background: var(--turquoise);
+    border-radius: 50%;
+    box-shadow: 0 0 10px var(--cyan-glow);
+  }
+
+  /* ========== BLESSINGS CARDS ========== */
+  .blessings-section {
+    max-width: 680px;
+    margin: 0 auto;
+    padding: 2rem 1.5rem 4rem;
+  }
+
+  .blessings-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1rem;
+    margin-top: 1rem;
+  }
+  @media (max-width: 520px) {
+    .blessings-grid { grid-template-columns: 1fr; }
+  }
+
+  .blessing-card {
+    padding: 1.5rem;
+    text-align: center;
+    opacity: 0;
+    transform: translateY(20px) scale(0.97);
+    transition: all 0.7s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+  .blessing-card.visible {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+  .blessing-card:hover {
+    transform: translateY(-3px) scale(1.01);
+    border-color: var(--glass-border-bright);
+    box-shadow: 0 8px 40px rgba(62, 201, 167, 0.08);
+  }
+
+  .blessing-card .card-icon {
+    font-size: 1.6rem;
+    margin-bottom: 0.75rem;
+    filter: drop-shadow(0 2px 8px rgba(62, 201, 167, 0.2));
+  }
+
+  .blessing-card .card-text {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1rem;
+    font-style: italic;
+    color: var(--text-soft);
+    line-height: 1.8;
+  }
+
+  /* Full-width bottom card */
+  .blessing-full {
+    grid-column: 1 / -1;
+    padding: 2rem;
+  }
+  .blessing-full .card-text {
+    font-size: 1.1rem;
+  }
+
+  /* ========== CLOSING SECTION ========== */
+  .closing-section {
+    text-align: center;
+    max-width: 680px;
+    margin: 0 auto;
+    padding: 3rem 1.5rem 4rem;
+  }
+
+  .closing-glass {
+    padding: clamp(2.5rem, 6vw, 3.5rem) 2rem;
+    opacity: 0;
+    transform: translateY(20px);
+    transition: all 1s cubic-bezier(0.16, 1, 0.3, 1);
+    /* animated gradient border */
+    border: none;
+    position: relative;
+  }
+  .closing-glass.visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  /* Animated border ring */
+  .closing-glass::before {
+    content: '';
+    position: absolute;
+    inset: -1px;
+    border-radius: 25px;
+    background: linear-gradient(135deg, var(--turquoise), var(--emerald), var(--turquoise-metallic), var(--green-rich), var(--turquoise));
+    background-size: 300% 300%;
+    animation: border-flow 6s ease infinite;
+    z-index: -1;
+  }
+  .closing-glass::after {
+    content: '';
+    position: absolute;
+    inset: 1px;
+    border-radius: 23px;
+    background: rgba(10, 31, 20, 0.85);
+    backdrop-filter: blur(30px);
+    -webkit-backdrop-filter: blur(30px);
+    z-index: -1;
+  }
+  @keyframes border-flow {
+    0%, 100% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+  }
+
+  .closing-emoji {
+    font-size: 2.5rem;
+    margin-bottom: 1rem;
+  }
+
+  .closing-text {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(1.3rem, 3.5vw, 1.7rem);
+    font-weight: 600;
+    line-height: 1.7;
+    color: var(--text-white);
+  }
+  .closing-text .glow {
+    background: linear-gradient(135deg, var(--turquoise-metallic), var(--turquoise-light));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  .closing-sub {
+    font-family: 'Cormorant Garamond', serif;
+    font-style: italic;
+    font-size: 1rem;
+    color: var(--text-dim);
+    margin-top: 1.5rem;
+  }
+
+  /* ========== FOOTER ========== */
+  footer {
+    text-align: center;
+    padding: 2rem 1.5rem 2.5rem;
+    position: relative;
+    z-index: 3;
+  }
+  footer .heart {
+    font-size: 0.85rem;
+    color: var(--text-dim);
+    margin-bottom: 0.5rem;
+  }
+  footer .made-with {
+    font-size: 0.65rem;
+    color: var(--text-dim);
+    opacity: 0.5;
+    letter-spacing: 1.5px;
+  }
+  footer .made-with a {
+    color: var(--turquoise);
+    text-decoration: none;
+    font-weight: 600;
+    opacity: 0.8;
+  }
+  footer .made-with a:hover {
+    opacity: 1;
+    text-decoration: underline;
+  }
+
+  /* ========== ANIMATIONS ========== */
+  @keyframes fadeInUp {
+    from { opacity: 0; transform: translateY(25px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  @keyframes fadeInDown {
+    from { opacity: 0; transform: translateY(-20px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  @keyframes fadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+  }
+
+  @media (max-width: 600px) {
+    .hero-glass { padding: 2rem 1.5rem; }
+    .letter-glass { padding: 1.5rem; }
+  }
+</style>
+</head>
+<body>
+
+<!-- ========== BACKGROUND LAYERS ========== -->
+<div class="bg-gradient"></div>
+
+<div class="caustics" id="caustics"></div>
+<div class="light-particles" id="lightParticles"></div>
+
+<!-- ========== CONTENT ========== -->
+<div class="content">
+
+  <!-- ==================== HERO ==================== -->
+  <section class="hero">
+    <div class="hero-glass glass glass-strong">
+      <div class="hero-emoji">🎂</div>
+      <div class="hero-label">A Birthday Note</div>
+      <h1>
+        Happy Birthday,
+        <span class="uncle-name">Uncle Ng'ang'a</span>
+      </h1>
+      <p class="hero-date">Wishing you all the best today and always</p>
+    </div>
+    <div class="scroll-cue">
+      <span>Read</span>
+      <div class="scroll-line"></div>
+    </div>
+  </section>
+
+  <!-- ==================== THE LETTER ==================== -->
+  <div class="letter-section">
+    <div class="section-label">A message for you</div>
+    <div class="letter-glass glass" data-reveal>
+      <div class="letter-greeting">Hey Uncle Ng'ang'a,</div>
+      <div class="letter-body">
+        <p>
+          Two little birdies reminded me of your birthday today.
+        </p>
+        <p>
+          I hope you had a <span class="highlight">blast</span> today. I pray that God continually blesses you and keeps you until your hair is all white, and have an age with three digits. You're a source of inspiration to many, and from the little I know, have altered many lives for the better.
+        </p>
+        <p>
+          I still have the coffee meet up in mind. <span class="italic-note">Ona ndakorwo ndagwiciria</span> <span class="emoji-accent">😂</span>
+        </p>
+        <p>
+          I have just been extremely busy. For April specifically I have been attending a training on investment-worthiness for Founders. I occasionally found myself attending meetings in a Super Metro. <span class="emoji-accent">😅</span>
+        </p>
+        <p>
+          There's a lot I'd want to fill you in on, and I also need to ask for some advice on some matters. We'll plan for next week <span class="emoji-accent">🤝🏾</span>
+        </p>
+        <p>
+          Until then, <span class="highlight">Happy Birthday!</span> <span class="emoji-accent">🥳</span>
+        </p>
+      </div>
+      <div class="letter-sign">
+        <div class="closing">Blessings,</div>
+        <div class="sign-name">Alexander.</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="divider">
+    <div class="line"></div>
+    <div class="dot"></div>
+    <div class="line"></div>
+  </div>
+
+  <!-- ==================== BLESSINGS ==================== -->
+  <div class="blessings-section">
+    <div class="section-label">Birthday Blessings</div>
+    <div class="blessings-grid">
+      <div class="blessing-card glass" data-reveal>
+        <div class="card-icon">🕊️</div>
+        <div class="card-text">May God's grace follow you into every room, every conversation, and every new year of life.</div>
+      </div>
+      <div class="blessing-card glass" data-reveal>
+        <div class="card-icon">🌿</div>
+        <div class="card-text">May you live long enough to see the seeds you've planted in others grow into forests.</div>
+      </div>
+      <div class="blessing-card glass" data-reveal>
+        <div class="card-icon">☀️</div>
+        <div class="card-text">May your days ahead be filled with laughter, good health, and the warmth of people who love you.</div>
+      </div>
+      <div class="blessing-card glass" data-reveal>
+        <div class="card-icon">🤝🏾</div>
+        <div class="card-text">May every life you've touched remember you with gratitude — because there are more than you know.</div>
+      </div>
+      <div class="blessing-card blessing-full glass" data-reveal>
+        <div class="card-icon">✨</div>
+        <div class="card-text">Here's to white hair, three-digit birthdays, and a legacy that outlives us all. Happy Birthday, Uncle.</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="divider">
+    <div class="line"></div>
+    <div class="dot"></div>
+    <div class="line"></div>
+  </div>
+
+  <!-- ==================== CLOSING ==================== -->
+  <div class="closing-section">
+    <div class="closing-glass glass-strong" data-reveal>
+      <div class="closing-emoji">🥳</div>
+      <div class="closing-text">
+        To many more years of <span class="glow">blessing others</span>,<br>
+        <span class="glow">inspiring the young</span>,<br>
+        and living a life worth <span class="glow">celebrating</span>.
+      </div>
+      <p class="closing-sub">Happy Birthday, Uncle Ng'ang'a. We thank God for you.</p>
+    </div>
+  </div>
+
+  <!-- ==================== FOOTER ==================== -->
+  <footer>
+    <div class="heart">🤍</div>
+    <div class="made-with">made with <a href="#">Wrapsite</a></div>
+  </footer>
+
+</div>
+
+<script>
+  // ========== CAUSTIC LIGHT ORBS ==========
+  const causticsContainer = document.getElementById('caustics');
+  const orbConfigs = [
+    { w: 350, h: 350, x: '10%', y: '15%', color: 'rgba(62, 201, 167, 0.12)', dur: 14 },
+    { w: 280, h: 280, x: '70%', y: '25%', color: 'rgba(45, 138, 94, 0.10)', dur: 18 },
+    { w: 400, h: 300, x: '50%', y: '60%', color: 'rgba(90, 222, 208, 0.08)', dur: 16 },
+    { w: 200, h: 200, x: '85%', y: '70%', color: 'rgba(62, 201, 167, 0.10)', dur: 20 },
+    { w: 300, h: 250, x: '25%', y: '80%', color: 'rgba(45, 138, 94, 0.09)', dur: 15 },
+  ];
+  orbConfigs.forEach(cfg => {
+    const orb = document.createElement('div');
+    orb.className = 'caustic-orb';
+    orb.style.width = cfg.w + 'px';
+    orb.style.height = cfg.h + 'px';
+    orb.style.left = cfg.x;
+    orb.style.top = cfg.y;
+    orb.style.background = cfg.color;
+    orb.style.animationDuration = cfg.dur + 's';
+    orb.style.animationDelay = (Math.random() * 5) + 's';
+    causticsContainer.appendChild(orb);
+  });
+
+  // ========== FLOATING LIGHT PARTICLES ==========
+  const lightContainer = document.getElementById('lightParticles');
+  for (let i = 0; i < 25; i++) {
+    const dot = document.createElement('div');
+    dot.className = 'light-dot';
+    dot.style.left = Math.random() * 100 + '%';
+    dot.style.width = dot.style.height = (3 + Math.random() * 5) + 'px';
+    dot.style.animationDuration = (8 + Math.random() * 14) + 's';
+    dot.style.animationDelay = (Math.random() * 10) + 's';
+    lightContainer.appendChild(dot);
+  }
+
+  // ========== SCROLL REVEAL ==========
+  const revealEls = document.querySelectorAll('[data-reveal]');
+  let revealIndex = 0;
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        setTimeout(() => entry.target.classList.add('visible'), revealIndex * 100);
+        revealIndex++;
+        observer.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.12 });
+  revealEls.forEach(el => observer.observe(el));
+</script>
+</body>
+</html>
